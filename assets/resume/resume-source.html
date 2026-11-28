@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Harini G - Resume</title>
+<!-- Source for Harini_G_Resume.pdf. Edit this file, then run build-resume.ps1 from the portfolio folder. -->
+<style>
+  @page { size: A4; margin: 10mm 12mm; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Calibri, Carlito, Arial, sans-serif; font-size: 9.6pt; line-height: 1.22; color: #111; }
+  a { color: #111; text-decoration: none; }
+  h1 { font-size: 20pt; margin: 0; letter-spacing: .5px; text-align: center; }
+  .contact { text-align: center; font-size: 9.3pt; margin-top: 2px; }
+  .contact span + span::before { content: "  |  "; color: #555; }
+  h2 { font-size: 10.6pt; text-transform: uppercase; letter-spacing: .6px; border-bottom: 1px solid #111; margin: 6px 0 2px; padding-bottom: 1px; }
+  .row { display: flex; justify-content: space-between; gap: 10px; }
+  .row b { font-weight: 700; }
+  .row .r { white-space: nowrap; }
+  .sub { font-style: italic; }
+  ul { margin: 1px 0 3px; padding-left: 15px; }
+  li { margin: 0 0 1px; }
+  p { margin: 0 0 1px; }
+  .skills p { margin: 0 0 1px; }
+  .entry + .entry { margin-top: 3px; }
+</style>
+</head>
+<body>
+  <h1>HARINI G</h1>
+  <div class="contact">
+    <span>+91 94458 07005</span><span><a href="mailto:harinig1818@gmail.com">harinig1818@gmail.com</a></span><span><a href="https://www.linkedin.com/in/harini-ganesh-babu-207a78381">linkedin.com/in/harini-ganesh-babu-207a78381</a></span><span><a href="https://github.com/harichillin">github.com/harichillin</a></span><span><a href="https://codolio.com/profile/Hariii">codolio.com/profile/Hariii</a></span>
+  </div>
+
+  <h2>Summary</h2>
+  <p>Second-year CSE student strong in C++ and DSA, with merged open-source work in Zephyr RTOS (Linux Foundation) and a distributed Go code-execution engine; co-founder of AlgoQX. Seeking software engineering, AI/ML or LLM internships.</p>
+
+  <h2>Education</h2>
+  <div class="entry">
+    <div class="row"><span><b>St. Joseph's College of Engineering, Chennai</b> | B.E. Computer Science and Engineering | CGPA: 8.61/10</span><span class="r">2025 – 2029 (expected)</span></div>
+  </div>
+  <div class="entry">
+    <div class="row"><span><b>Padma Seshadri Bala Bhavan Senior Secondary School, Chennai</b> | CBSE Grade 12: 88.61% | Grade 10: 96.4%</span><span class="r">2025</span></div>
+  </div>
+
+  <h2>Technical Skills</h2>
+  <div class="skills">
+    <p><b>Languages:</b> C++, C, Python, Go, TypeScript, JavaScript, SQL</p>
+    <p><b>Web &amp; Backend:</b> React, Next.js, Node.js, Express, Fastify, FastAPI, REST APIs, Tailwind CSS</p>
+    <p><b>Data &amp; AI:</b> PostgreSQL, Redis, scikit-learn, pandas, Machine Learning fundamentals, LLM agents, prompt and context engineering</p>
+    <p><b>Systems &amp; Tools:</b> Linux, Zephyr RTOS, Docker, AWS, Git, GitHub, VS Code, Cursor, Claude Code, Codex, Figma</p>
+    <p><b>Core:</b> Data Structures and Algorithms, OOP, Operating Systems, DBMS, Unit Testing, Code Review</p>
+  </div>
+
+  <h2>Experience</h2>
+  <div class="entry">
+    <div class="row"><span><b>Co-Founder</b> | AlgoQX (algoqx.tech)</span><span class="r">Oct 2026 – Present</span></div>
+    <ul><li>Co-founded a company for LLM post-training and evaluation: agent eval suites, RLHF/RLVR on open models, sandboxed coding environments.</li></ul>
+  </div>
+  <div class="entry">
+    <div class="row"><span><b>AI-Assisted Software Developer Intern</b> | Flintsoft Technologies Pvt. Ltd.</span><span class="r">Jun 2026 – Jul 2026</span></div>
+    <ul><li>Built NexaCore Sentinel AI, a retail-bank customer-intelligence platform: React dashboard, Express API, FastAPI + scikit-learn ML service, PostgreSQL.</li></ul>
+  </div>
+  <div class="entry">
+    <div class="row"><span><b>Student Research Intern</b> | SSN College of Engineering, SHAPE Program</span><span class="r">May 2024</span></div>
+    <ul><li>Selected as one of 72 students from across India; built a Python music player GUI (Tkinter, Pygame) with JSON-based data handling.</li></ul>
+  </div>
+
+  <h2>Open Source</h2>
+  <div class="entry">
+    <div class="row"><span><b>Zephyr RTOS</b> (Linux Foundation) | C, Kconfig | PR #118901 merged | Zephyr Technical Contributor</span><span class="r">Sep 2026</span></div>
+    <ul><li>Aligned PWM driver Kconfig prompts with the style guide across 16 files and fixed a CCU8 prompt bug in the Infineon XMC4xxx driver; passed CI and maintainer review. Board-support PR #123731 in review.</li></ul>
+  </div>
+  <div class="entry">
+    <div class="row"><span><b>AetherCode Execution Engine</b> | Go, PostgreSQL, Redis | PRs #130, #131 merged</span><span class="r">Oct 2026</span></div>
+    <ul>
+      <li>Added GCP and CloudWatch log formats (AC_LOG_FORMAT) so aggregators ingest severity and message without extra parsing; config validation, unit tests, logging package.</li>
+      <li>Added per-test and per-submission env vars across gateway, queue, worker and sandbox.</li>
+    </ul>
+  </div>
+  <div class="entry">
+    <div class="row"><span><b>WorkSphere</b> (Open Source Connect India '26) | React, TypeScript | PR #7137 merged</span><span class="r">Oct 2026</span></div>
+    <ul><li>Reported and fixed a screen-share bug (stage unmounting on Hide Stage); made overlay controls touch- and keyboard-accessible; added unit tests.</li></ul>
+  </div>
+
+  <h2>Projects</h2>
+  <div class="entry">
+    <div class="row"><span><b>Placement Readiness Platform</b> | Next.js, TypeScript, Fastify, PostgreSQL, Redis, Python | Team of 10</span><span class="r">Deployed at college</span></div>
+    <ul><li>Evidence review, scoring, dashboards and AI-assisted gap guidance for 20,000+ users. Delivered frontend redesign, league roadmap and notification center (UI + API); 6 PRs merged.</li></ul>
+  </div>
+  <div class="entry">
+    <div class="row"><span><b>Ghost Data Deletion Auditor</b> | Python, LLM agents | HackerRank Orchestrate, top 20%</span><span class="r">Oct 2026</span></div>
+    <ul><li>Agent that verifies personal-data deletion across databases, logs, exports and backups; classifies 518 cases with remediation steps.</li></ul>
+  </div>
+
+  <h2>Achievements &amp; Leadership</h2>
+  <ul>
+    <li>ICPC AlgoQueen 2026 finalist; HackerRank Orchestrate (October 2026): top 20%.</li>
+    <li>Presented paper on AI/IoT-optimised Microbial Fuel Cells, Intl. Conference on SDGs &amp; Environmental Sustainability (Nov 2025).</li>
+    <li>Open Source Representative Lead (college); GDG On Campus Creative Lead; Open Source Connect Campus Lead; AWS Campus Outreach Lead; HackerRank College LinkedIn Manager; Industry Visit Coordinator.</li>
+        <li>School Cultural Coordinator (12,000+ students): 10+ inter-school events, 3+ hosted; C. R. Sundararajan Memorial Shield. Basketball captain (3+ years, state level).</li>
+  </ul>
+
+  <h2>Certifications</h2>
+  <p>AWS Certified AI Practitioner; Oracle Cloud Infrastructure 2025 Certified AI Foundations Associate; NPTEL (IIT Madras) Python for Data Science; AWS Educate: Introduction to Cloud 101, Introduction to Generative AI, Machine Learning Foundations. In progress: AWS Cloud Practitioner, GitHub Foundations. <b>Languages:</b> English, Tamil.</p>
+  
+</body>
+</html>
