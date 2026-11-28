@@ -31,7 +31,7 @@
   </div>
 
   <h2>Summary</h2>
-  <p>Second-year CSE student strong in C++ and DSA, with merged open-source work in Zephyr RTOS (Linux Foundation) and a distributed Go code-execution engine; co-founder of AlgoQX. Seeking software engineering, AI/ML or LLM internships.</p>
+  <p>Second-year CSE student strong in C++ and DSA, with merged open-source work in Zephyr RTOS (Linux Foundation) and a distributed Go code-execution engine; Rajasthan Police Hackathon 2026 finalist (top 3%). Seeking software engineering, AI/ML or LLM internships.</p>
 
   <h2>Education</h2>
   <div class="entry">
@@ -52,10 +52,6 @@
 
   <h2>Experience</h2>
   <div class="entry">
-    <div class="row"><span><b>Co-Founder</b> | AlgoQX (algoqx.tech)</span><span class="r">Oct 2026 – Present</span></div>
-    <ul><li>Co-founded a company for LLM post-training and evaluation: agent eval suites, RLHF/RLVR on open models, sandboxed coding environments.</li></ul>
-  </div>
-  <div class="entry">
     <div class="row"><span><b>AI-Assisted Software Developer Intern</b> | Flintsoft Technologies Pvt. Ltd.</span><span class="r">Jun 2026 – Jul 2026</span></div>
     <ul><li>Built NexaCore Sentinel AI, a retail-bank customer-intelligence platform: React dashboard, Express API, FastAPI + scikit-learn ML service, PostgreSQL.</li></ul>
   </div>
@@ -66,14 +62,15 @@
 
   <h2>Open Source</h2>
   <div class="entry">
-    <div class="row"><span><b>Zephyr RTOS</b> (Linux Foundation) | C, Kconfig | PR #118901 merged | Zephyr Technical Contributor</span><span class="r">Sep 2026</span></div>
-    <ul><li>Aligned PWM driver Kconfig prompts with the style guide across 16 files and fixed a CCU8 prompt bug in the Infineon XMC4xxx driver; passed CI and maintainer review. Board-support PR #123731 in review.</li></ul>
+    <div class="row"><span><b>Zephyr RTOS</b> (Linux Foundation) | C, Kconfig | PRs #118901, #123731 merged | Zephyr Technical Contributor</span><span class="r">Sep 2026</span></div>
+    <ul><li>Aligned PWM driver Kconfig prompts with the style guide across 16 files and fixed a CCU8 prompt bug in the Infineon XMC4xxx driver; passed CI and maintainer review. Added a TrustZone non-secure target for the Seeed XIAO nRF54LM20A board (#123731).</li></ul>
   </div>
   <div class="entry">
-    <div class="row"><span><b>AetherCode Execution Engine</b> | Go, PostgreSQL, Redis | PRs #130, #131 merged</span><span class="r">Oct 2026</span></div>
+    <div class="row"><span><b>AetherCode Execution Engine</b> | Go, PostgreSQL, Redis | PRs #130, #131, #138, #142 merged</span><span class="r">Oct – Nov 2026</span></div>
     <ul>
       <li>Added GCP and CloudWatch log formats (AC_LOG_FORMAT) so aggregators ingest severity and message without extra parsing; config validation, unit tests, logging package.</li>
-      <li>Added per-test and per-submission env vars across gateway, queue, worker and sandbox.</li>
+      <li>Added per-test and per-submission env vars across gateway, queue, worker and sandbox; fixed Rust compiling as edition 2015.</li>
+      <li>Replaced the fixed queue-reclaimer ticker with full jitter to stop synchronized Redis load, plus a Prometheus counter for recovered and poison messages.</li>
     </ul>
   </div>
   <div class="entry">
@@ -93,7 +90,7 @@
 
   <h2>Achievements &amp; Leadership</h2>
   <ul>
-    <li>ICPC AlgoQueen 2026 finalist; HackerRank Orchestrate (October 2026): top 20%.</li>
+    <li>Rajasthan Police Hackathon 2026 finalist (top 3%); ICPC AlgoQueen 2026 finalist; HackerRank Orchestrate (October 2026): top 20%.</li>
     <li>Presented paper on AI/IoT-optimised Microbial Fuel Cells, Intl. Conference on SDGs &amp; Environmental Sustainability (Nov 2025).</li>
     <li>Open Source Representative Lead (college); GDG On Campus Creative Lead; Open Source Connect Campus Lead; AWS Campus Outreach Lead; HackerRank College LinkedIn Manager; Industry Visit Coordinator.</li>
         <li>School Cultural Coordinator (12,000+ students): 10+ inter-school events, 3+ hosted; C. R. Sundararajan Memorial Shield. Basketball captain (3+ years, state level).</li>

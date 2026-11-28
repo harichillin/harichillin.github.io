@@ -280,6 +280,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .projects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
 .proj { padding: 1.6rem; display: flex; flex-direction: column; gap: .8rem; min-width: 0; }
 .proj.feature { grid-column: 1 / -1; }
+.projects > .proj:not(.feature):last-child:nth-child(even) { grid-column: 1 / -1; }
 .proj .k { font-family: var(--font-mono); font-size: .7rem; text-transform: uppercase; letter-spacing: .12em; color: var(--gold); }
 .proj h3 { font-family: var(--font-display); font-weight: 400; font-size: 1.3rem; letter-spacing: .01em; }
 .proj p { color: var(--muted); }
@@ -345,7 +346,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .profiles b { font-weight: 600; }
 .profiles span { font-family: var(--font-mono); font-size: .74rem; color: var(--muted); overflow-wrap: anywhere; text-align: right; }
 .profiles a:hover span { color: var(--gold); }
-.wins { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 1rem; }
+.wins { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1rem; margin-top: 1rem; }
 .win { padding: 1.4rem; }
 .win b { font-family: var(--font-display); font-weight: 400; font-size: 1.15rem; display: block; }
 .win p { color: var(--muted); margin-top: .35rem; }
