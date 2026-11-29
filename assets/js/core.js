@@ -1,7 +1,8 @@
 // Shared behaviour: theme switch, menu, HUD cursor, cursor-lit hex field, assemble-on-scroll, typed role line, copy email.
 (function () {
   var root = document.documentElement;
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Ambient motion stays on everywhere so the site always looks live.
+  var reduce = false;
   var themeListeners = [];
 
   function theme() {
@@ -177,6 +178,71 @@
       }, function () {});
     });
   });
+
+  // Hex glow roams on its own whenever the pointer is idle (and always on touch screens)
+  if (glow) {
+    var lastMove = -1e9, t0 = performance.now();
+    window.addEventListener('pointermove', function (e) { if (e.pointerType === 'mouse') lastMove = performance.now(); }, { passive: true });
+    (function roam(now) {
+      if (now - lastMove > 2500) {
+        var t = (now - t0) / 1000, w = window.innerWidth, h = window.innerHeight;
+        glow.style.setProperty('--mx', (w * (0.5 + 0.42 * Math.sin(t * 0.23))) + 'px');
+        glow.style.setProperty('--my', (h * (0.5 + 0.38 * Math.sin(t * 0.31 + 1.3))) + 'px');
+      }
+      requestAnimationFrame(roam);
+    })(t0);
+  }
+
+  // A random on-screen panel runs its scan line every few seconds
+  var scans = document.querySelectorAll('.hud.scan');
+  if (scans.length) setInterval(function () {
+    var vis = Array.prototype.filter.call(scans, function (el) {
+      var r = el.getBoundingClientRect(); return r.bottom > 0 && r.top < window.innerHeight;
+    });
+    if (!vis.length) return;
+    var el = vis[Math.floor(Math.random() * vis.length)];
+    el.classList.remove('auto-scan'); void el.offsetWidth; el.classList.add('auto-scan');
+    setTimeout(function () { el.classList.remove('auto-scan'); }, 1500);
+  }, 2600);
+
+  // Live Chennai clock
+  var clocks = document.querySelectorAll('.live-clock');
+  if (clocks.length) {
+    var fmt = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false });
+    (function tickClock() {
+      var v = fmt.format(new Date()) + ' IST';
+      clocks.forEach(function (c) { c.textContent = v; });
+      setTimeout(tickClock, 1000 - (Date.now() % 1000));
+    })();
+  }
+
+  // Rotating activity ticker
+  var tk = document.querySelector('.ticker .tk');
+  if (tk) {
+    var lines = JSON.parse(tk.getAttribute('data-lines')), li = 0;
+    setInterval(function () {
+      tk.classList.add('out');
+      setTimeout(function () { li = (li + 1) % lines.length; tk.innerHTML = lines[li]; tk.classList.remove('out'); }, 380);
+    }, 3800);
+  }
+
+  // Count-up for stats when they appear
+  var counters = document.querySelectorAll('[data-count]');
+  if (counters.length && 'IntersectionObserver' in window) {
+    var cio = new IntersectionObserver(function (en) {
+      en.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        cio.unobserve(e.target);
+        var el = e.target, end = +el.getAttribute('data-count'), suf = el.getAttribute('data-suffix') || '', st = performance.now();
+        (function step(now) {
+          var p = Math.min(1, (now - st) / 1400), v = Math.round(end * (1 - Math.pow(1 - p, 3)));
+          el.textContent = v.toLocaleString('en-US') + suf;
+          if (p < 1) requestAnimationFrame(step);
+        })(st);
+      });
+    });
+    counters.forEach(function (c) { cio.observe(c); });
+  }
 
   var y = document.getElementById('year');
   if (y) y.textContent = new Date().getFullYear();
